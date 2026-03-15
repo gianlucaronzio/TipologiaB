@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vademecum — Il Testo Argomentativo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1410;
+    --parchment: #f5f0e8;
+    --cream: #faf7f2;
+    --rust: #8b3a1a;
+    --gold: #b8860b;
+    --teal: #1d5c5c;
+    --red-acc: #c0392b;
+    --blue-acc: #1a4a7a;
+    --border: #c8b89a;
+    --muted: #7a6a58;
+    --shadow: rgba(26,20,16,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    color: var(--parchment);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 28px,
+      rgba(255,255,255,0.03) 28px,
+      rgba(255,255,255,0.03) 29px
+    );
+  }
+  header .label {
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    font-family: 'Source Serif 4', serif;
+    font-weight: 300;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  header h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  header .subtitle {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    color: #b0a898;
+    font-weight: 300;
+    font-style: italic;
+  }
+  header .dec {
+    display: flex; align-items: center; justify-content: center;
+    gap: 1rem; margin-top: 1.5rem;
+  }
+  header .dec span { width: 60px; height: 1px; background: var(--gold); opacity: 0.5; }
+  header .dec i { color: var(--gold); font-style: normal; font-size: 1.2rem; }
+
+  /* INTRO STRIP */
+  .intro-strip {
+    background: var(--rust);
+    color: #f5eee5;
+    padding: 1.2rem 2rem;
+    text-align: center;
+    font-size: 0.9rem;
+    font-style: italic;
+    letter-spacing: 0.02em;
+  }
+
+  /* MAIN */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 2.8rem;
+    border-left: 4px solid var(--border);
+    padding-left: 1.8rem;
+    position: relative;
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .section.visible { opacity: 1; transform: none; }
+
+  .section-num {
+    position: absolute;
+    left: -2.1rem;
+    top: 0.05rem;
+    width: 1.6rem; height: 1.6rem;
+    background: var(--ink);
+    color: var(--parchment);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+    display: flex; align-items: baseline; gap: 0.7rem;
+  }
+  .section-title .tag {
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: var(--parchment);
+    padding: 0.2em 0.6em;
+    border-radius: 2px;
+  }
+
+  .section-sub {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 1.1rem;
+  }
+
+  /* COLOR-CODED SECTIONS */
+  .section[data-type="esordio"]   { border-color: #7a9e7e; }
+  .section[data-type="esordio"] .section-num { background: #3d6b42; }
+  .section[data-type="esordio"] .section-title .tag { background: #3d6b42; }
+
+  .section[data-type="tesi"]      { border-color: var(--blue-acc); }
+  .section[data-type="tesi"] .section-num { background: var(--blue-acc); }
+  .section[data-type="tesi"] .section-title .tag { background: var(--blue-acc); }
+
+  .section[data-type="pro"]       { border-color: #4a90b8; }
+  .section[data-type="pro"] .section-num { background: #2a6080; }
+  .section[data-type="pro"] .section-title .tag { background: #2a6080; }
+
+  .section[data-type="antitesi"]  { border-color: var(--rust); }
+  .section[data-type="antitesi"] .section-num { background: var(--rust); }
+  .section[data-type="antitesi"] .section-title .tag { background: var(--rust); }
+
+  .section[data-type="contro"]    { border-color: #c07440; }
+  .section[data-type="contro"] .section-num { background: #a05020; }
+  .section[data-type="contro"] .section-title .tag { background: #a05020; }
+
+  .section[data-type="conclusione"] { border-color: var(--gold); }
+  .section[data-type="conclusione"] .section-num { background: var(--gold); color: var(--ink); }
+  .section[data-type="conclusione"] .section-title .tag { background: var(--gold); color: var(--ink); }
+
+  /* PURPOSE BOX */
+  .purpose {
+    background: var(--parchment);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.9rem 1.1rem;
+    font-size: 0.88rem;
+    margin-bottom: 1.2rem;
+    color: #4a3d30;
+  }
+  .purpose strong { font-weight: 600; color: var(--ink); }
+
+  /* CONNETTIVI */
+  .conn-block {
+    margin-bottom: 1.2rem;
+  }
+  .conn-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .conn-pills {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+  }
+  .pill {
+    background: #e8e0d2;
+    color: var(--ink);
+    padding: 0.25em 0.75em;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-style: italic;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .pill:hover { background: var(--ink); color: var(--parchment); transform: translateY(-1px); }
+
+  /* TEMPLATE */
+  .template-toggle {
+    background: none;
+    border: 1.5px solid var(--border);
+    border-radius: 3px;
+    padding: 0.55rem 1.1rem;
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+    cursor: pointer;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: all 0.2s;
+    margin-bottom: 0;
+  }
+  .template-toggle:hover { background: var(--ink); color: var(--parchment); border-color: var(--ink); }
+  .template-toggle .arrow { transition: transform 0.25s; display: inline-block; }
+  .template-toggle.open .arrow { transform: rotate(90deg); }
+
+  .template-box {
+    display: none;
+    margin-top: 1rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .template-box.open { display: block; }
+
+  .template-header {
+    background: var(--ink);
+    color: var(--parchment);
+    padding: 0.5rem 1rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .template-body {
+    padding: 1.2rem 1.4rem;
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: #2a2018;
+  }
+  .template-body .blank {
+    display: inline-block;
+    min-width: 90px;
+    border-bottom: 1.5px solid var(--rust);
+    color: var(--rust);
+    font-style: italic;
+    font-size: 0.82rem;
+    padding: 0 0.2em;
+  }
+  .template-body .conn-highlight {
+    color: var(--teal);
+    font-weight: 600;
+  }
+  .template-body .note {
+    display: block;
+    margin-top: 0.8rem;
+    font-size: 0.8rem;
+    color: #3a2e24;
+    font-style: normal;
+    background: #f5f0e8;
+    border-left: 3px solid var(--teal);
+    padding: 0.7rem 0.9rem;
+    border-radius: 0 3px 3px 0;
+    line-height: 1.65;
+  }
+
+  /* TIPS */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.8rem;
+    margin-top: 0.8rem;
+  }
+  .tip {
+    background: var(--parchment);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.8rem 1rem;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: #3a2e24;
+    display: flex; gap: 0.6rem; align-items: flex-start;
+  }
+  .tip .ico { font-size: 1rem; flex-shrink: 0; margin-top: 0.1rem; }
+
+  /* SCHEMA OVERVIEW */
+  .schema {
+    background: var(--ink);
+    color: var(--parchment);
+    border-radius: 6px;
+    padding: 2rem 2rem 1.6rem;
+    margin-bottom: 3rem;
+    display: flex;
+    gap: 0;
+    overflow: hidden;
+    flex-wrap: wrap;
+  }
+  .schema-step {
+    flex: 1; min-width: 120px;
+    text-align: center;
+    padding: 0.6rem 0.4rem;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.2s;
+    border-radius: 4px;
+  }
+  .schema-step:hover { background: rgba(255,255,255,0.07); }
+  .schema-step .s-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    opacity: 0.18;
+    line-height: 1;
+  }
+  .schema-step .s-name {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-top: 0.3rem;
+  }
+  .schema-step .s-desc {
+    font-size: 0.72rem;
+    opacity: 0.5;
+    margin-top: 0.2rem;
+    font-style: italic;
+  }
+  .schema-arrow {
+    display: flex; align-items: center;
+    color: var(--gold); opacity: 0.4;
+    font-size: 1.1rem; padding: 0 0.1rem;
+    align-self: center;
+  }
+
+  /* CONNETTIVI TABLE */
+  .conn-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin-top: 0.8rem;
+    margin-bottom: 2rem;
+  }
+  .conn-table th {
+    background: var(--ink);
+    color: var(--parchment);
+    padding: 0.6rem 1rem;
+    text-align: left;
+    font-family: 'Source Serif 4', serif;
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+  }
+  .conn-table td {
+    padding: 0.55rem 1rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .conn-table tr:nth-child(even) td { background: var(--parchment); }
+  .conn-table .fn { font-style: italic; color: var(--teal); }
+  .conn-table .ex { color: var(--muted); font-size: 0.8rem; font-style: italic; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: #7a6a58;
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+  }
+  footer span { color: var(--gold); }
+
+  /* SECTION HEADING */
+  .big-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    margin: 3rem 0 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .big-heading::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* Tooltip on pill */
+  .pill-copied {
+    background: var(--teal) !important;
+    color: #fff !important;
+  }
+
+  @media (max-width: 600px) {
+    .schema { flex-direction: column; }
+    .schema-arrow { transform: rotate(90deg); align-self: center; }
+    .section { padding-left: 1.3rem; }
+    .section-num { left: -1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="label">Vademecum per la scrittura</div>
+  <h1>Il Testo <em>Argomentativo</em></h1>
+  <p class="subtitle">Tipologia B — Guida passo per passo · Quarta liceo</p>
+  <div class="dec"><span></span><i>❧</i><span></span></div>
+</header>
+
+<div class="intro-strip">
+  Ogni sezione contiene: scopo · connettivi consigliati · testo-base da completare. Clic su «Mostra il testo-base» per aprire il modello guidato. Tutte le formule adottano il registro impersonale, richiesto dalla Tipologia B.
+</div>
+
+<main>
+
+  <!-- SCHEMA VISIVO -->
+  <div class="big-heading">La struttura in un colpo d'occhio</div>
+
+  <div class="schema">
+    <div class="schema-step">
+      <div class="s-num">1</div>
+      <div class="s-name" style="color:#7abd7e">Esordio</div>
+      <div class="s-desc">cattura l'attenzione</div>
+    </div>
+    <div class="schema-arrow">›</div>
+    <div class="schema-step">
+      <div class="s-num">2</div>
+      <div class="s-name" style="color:#82aad4">Tesi</div>
+      <div class="s-desc">la tua posizione</div>
+    </div>
+    <div class="schema-arrow">›</div>
+    <div class="schema-step">
+      <div class="s-num">3</div>
+      <div class="s-name" style="color:#6ab3d0">Argomenti pro</div>
+      <div class="s-desc">sostieni la tesi</div>
+    </div>
+    <div class="schema-arrow">›</div>
+    <div class="schema-step">
+      <div class="s-num">4</div>
+      <div class="s-name" style="color:#e8856a">Antitesi</div>
+      <div class="s-desc">la posizione opposta</div>
+    </div>
+    <div class="schema-arrow">›</div>
+    <div class="schema-step">
+      <div class="s-num">5</div>
+      <div class="s-name" style="color:#d4956a">Argomenti contro</div>
+      <div class="s-desc">confuta l'antitesi</div>
+    </div>
+    <div class="schema-arrow">›</div>
+    <div class="schema-step">
+      <div class="s-num">6</div>
+      <div class="s-name" style="color:#d4b060">Conclusione</div>
+      <div class="s-desc">ribadisci e apri</div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 1. ESORDIO -->
+  <!-- ============================================================ -->
+  <div class="section" data-type="esordio">
+    <div class="section-num">1</div>
+    <div class="section-title">Esordio <span class="tag">apertura</span></div>
+    <div class="section-sub">Il primo paragrafo — catturare l'attenzione e introdurre il tema</div>
+
+    <div class="purpose">
+      <strong>A cosa serve?</strong> L'esordio deve creare un aggancio con il lettore. Si può aprire con una domanda retorica, una citazione, un dato statistico sorprendente, una breve narrazione o un'immagine evocativa. Il tema va introdotto <em>in modo indiretto</em>: non si anticipa ancora la tesi. Il registro è impersonale: si evita la prima persona («io», «noi»).
+    </div>
+
+    <div class="conn-block">
+      <div class="conn-label">Formule di apertura — scegliere una sola strategia</div>
+      <div class="conn-pills">
+        <span class="pill">«Da tempo ci si interroga su…»</span>
+        <span class="pill">«Negli ultimi decenni il dibattito su… si è fatto sempre più urgente»</span>
+        <span class="pill">«Come osservava [autore], "…"»</span>
+        <span class="pill">«Secondo i dati di [fonte], …»</span>
+        <span class="pill">«Basti pensare che…»</span>
+        <span class="pill">«È lecito chiedersi se…»</span>
+        <span class="pill">«La questione di… tocca aspetti che…»</span>
+      </div>
+    </div>
+
+    <button class="template-toggle" onclick="toggleTemplate(this)">
+      <span class="arrow">›</span> Mostra il testo-base con esempi
+    </button>
+    <div class="template-box">
+      <div class="template-header">Testo-base — Esordio (3 modelli alternativi)</div>
+      <div class="template-body">
+
+        <strong style="font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:#7a6a58">Modello A — Apertura con dato o fenomeno attuale</strong><br><br>
+        <span class="conn-highlight">Negli ultimi decenni</span> il tema di <span class="blank">_______ [es. l'uso dell'intelligenza artificiale / la crisi climatica / il rapporto tra individuo e tecnologia]</span> è diventato uno dei nodi centrali del dibattito pubblico e culturale. <span class="conn-highlight">Basti considerare che</span> <span class="blank">_______ [dato concreto o fenomeno osservabile: es. «secondo l'OMS, entro il 2050…» / «il numero di utenti connessi ha superato…»]</span>. Di fronte a questa realtà, <span class="conn-highlight">ci si chiede</span> se <span class="blank">_______ [domanda aperta che introduce la tensione del problema: es. «tale sviluppo rappresenti un progresso o un rischio per la società»]</span>. <span class="conn-highlight">Nel presente testo</span> si intende esaminare le principali ragioni a favore e le obiezioni contrarie, al fine di giungere a una valutazione motivata.
+        <span class="note">📚 Puoi citare dati da articoli letti in classe, da testi del fascicolo della prova, o da autori studiati (es. Zygmunt Bauman sulla modernità liquida, Umberto Eco sui media, Hannah Arendt sulla politica).</span>
+
+        <br><br>
+        <strong style="font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:#7a6a58">Modello B — Apertura con citazione letteraria o filosofica</strong><br><br>
+        <span class="conn-highlight">«</span><span class="blank">_______ [citazione pertinente al tema: es. da Leopardi, Manzoni, Calvino, Seneca, o da un autore studiato]</span><span class="conn-highlight">»</span>: con queste parole <span class="blank">_______ [nome autore]</span> sintetizzava, in modo efficace, una tensione che rimane quanto mai attuale. <span class="conn-highlight">Il tema di</span> <span class="blank">_______ [argomento]</span>, <span class="conn-highlight">infatti</span>, non riguarda soltanto <span class="blank">_______ [ambito specifico: es. la sfera politica / scientifica / morale]</span>, ma investe più in generale il modo in cui <span class="blank">_______ [dimensione più ampia: es. «la società contemporanea si confronta con i propri limiti»]</span>. <span class="conn-highlight">Ci si chiede allora</span> se <span class="blank">_______ [domanda che introduce il problema]</span>.
+        <span class="note">📚 Ottimi per questo modello: Leopardi (<em>Zibaldone</em>, <em>Operette morali</em>), Calvino (<em>Lezioni americane</em>), Manzoni, Seneca (<em>Epistulae</em>), autori del Novecento studiati in classe.</span>
+
+        <br><br>
+        <strong style="font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:#7a6a58">Modello C — Apertura con domanda retorica</strong><br><br>
+        <span class="conn-highlight">È davvero possibile</span> <span class="blank">_______ [azione o situazione al centro del tema: es. «parlare di libertà in una società sorvegliata» / «essere individui autonomi nell'era dei social media»]</span>? <span class="conn-highlight">La domanda, apparentemente semplice, rivela</span> una complessità che <span class="blank">_______ [collegamento con il contesto attuale o storico]</span>. <span class="conn-highlight">Da tempo</span> filosofi, scienziati e intellettuali si confrontano su <span class="blank">_______ [tema]</span>: <span class="conn-highlight">le risposte</span> sono tutt'altro che unanimi, <span class="conn-highlight">e proprio per questo</span> vale la pena esaminarle con attenzione.
+        <span class="note">💡 Lunghezza ideale dell'esordio: 5–7 righe. Non anticipare la tesi. Non usare «io». Il tono deve essere distaccato ma coinvolgente: si apre uno spazio di riflessione, non si impone subito una conclusione.</span>
+      </div>
+    </div>
+
+    <div class="tips-grid" style="margin-top:1.2rem">
+      <div class="tip"><span class="ico">✦</span> <strong>Citazione letteraria:</strong> funziona molto bene se pertinente. Citare Leopardi per un tema su natura e progresso, Seneca per un tema sull'uso del tempo, Calvino per un tema sulla scrittura o sulla complessità del reale.</div>
+      <div class="tip"><span class="ico">✦</span> <strong>Dato statistico:</strong> rende l'esordio concreto e autorevole. Usare dati da articoli del fascicolo o da fonti note (ISTAT, OMS, Eurostat).</div>
+      <div class="tip"><span class="ico">✦</span> <strong>Errori da evitare:</strong> «In questo testo si parlerà di…» (piatto), «Da sempre gli uomini si sono chiesti…» (generico), anticipare già la propria posizione.</div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 2. TESI -->
+  <!-- ============================================================ -->
+  <div class="section" data-type="tesi">
+    <div class="section-num">2</div>
+    <div class="section-title">Tesi <span class="tag">posizione</span></div>
+    <div class="section-sub">L'affermazione centrale — esprimere con chiarezza la propria posizione</div>
+
+    <div class="purpose">
+      <strong>A cosa serve?</strong> La tesi è il cuore del testo: la posizione che si intende difendere. Deve essere espressa in modo esplicito e inequivocabile, in una o due frasi. <strong>Nella Tipologia B</strong> si evita la prima persona («a mio avviso», «sono convinto»): si usano costruzioni impersonali o con verbi come <em>appare</em>, <em>risulta</em>, <em>sembra evidente</em>, oppure si esprime la tesi come proposizione di valore generale.
+    </div>
+
+    <div class="conn-block">
+      <div class="conn-label">Connettivi impersonali per formulare la tesi</div>
+      <div class="conn-pills">
+        <span class="pill">«Appare evidente che…»</span>
+        <span class="pill">«È possibile sostenere che…»</span>
+        <span class="pill">«Si può affermare che…»</span>
+        <span class="pill">«Risulta chiaro che…»</span>
+        <span class="pill">«Sembra indubbio che…»</span>
+        <span class="pill">«È ragionevole ritenere che…»</span>
+        <span class="pill">«La posizione qui sostenuta è che…»</span>
+        <span class="pill">«Il presente testo intende dimostrare che…»</span>
+      </div>
+    </div>
+
+    <button class="template-toggle" onclick="toggleTemplate(this)">
+      <span class="arrow">›</span> Mostra il testo-base con esempi
+    </button>
+    <div class="template-box">
+      <div class="template-header">Testo-base — Tesi</div>
+      <div class="template-body">
+        <span class="conn-highlight">Alla luce delle considerazioni introduttive</span>, <span class="conn-highlight">appare ragionevole sostenere che</span> <span class="blank">_______ [enunciazione chiara e diretta della posizione: es. «l'uso regolamentato dell'intelligenza artificiale nella scuola rappresenti un'opportunità e non una minaccia» / «la lettura dei classici conservi un valore formativo insostituibile anche nella contemporaneità»]</span>. <span class="conn-highlight">Tale posizione si fonda</span>, in primo luogo, sull'osservazione che <span class="blank">_______ [prima motivazione sintetica, 1 riga]</span> e, in secondo luogo, sul fatto che <span class="blank">_______ [seconda motivazione sintetica, 1 riga]</span>. <span class="conn-highlight">Nel corso del presente testo</span> si intende argomentare tale tesi attraverso l'analisi delle principali ragioni a sostegno e l'esame critico delle obiezioni contrarie.
+
+        <span class="note">📌 <strong>Test della tesi:</strong> rileggere la frase e chiedersi «qualcuno potrebbe sostenere il contrario?». Se la risposta è sì, la tesi è valida. Se è ovvia e nessuno potrebbe contradirla, va resa più specifica.<br><br>
+        📚 <strong>Esempi di tesi ben formate:</strong><br>
+        — «È ragionevole affermare che la sorveglianza digitale di massa, pur motivata da esigenze di sicurezza, costituisca una minaccia alle libertà fondamentali.»<br>
+        — «Si può sostenere che la scuola pubblica, nonostante le sue difficoltà strutturali, rimanga il principale strumento di mobilità sociale in una democrazia.»<br>
+        — «Appare evidente che il rapporto con la natura, così come teorizzato da Leopardi, abbia assunto nella modernità una dimensione di urgenza pratica oltre che poetica.»</span>
+      </div>
+    </div>
+
+    <div class="tips-grid" style="margin-top:1.2rem">
+      <div class="tip"><span class="ico">✦</span> <strong>Forma impersonale:</strong> «appare ragionevole», «si può sostenere», «risulta evidente» al posto di «penso che», «credo che».</div>
+      <div class="tip"><span class="ico">✦</span> <strong>Tesi troppo vaga:</strong> «il problema dell'ambiente è importante» → non va. Specificare: «la transizione ecologica richiede misure vincolanti a livello sovranazionale».</div>
+      <div class="tip"><span class="ico">✦</span> <strong>La tesi si anticipa brevemente</strong> anche nell'esordio, ma qui va formulata con precisione. È la bussola di tutto il testo.</div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 3. ARGOMENTI PRO -->
+  <!-- ============================================================ -->
+  <div class="section" data-type="pro">
+    <div class="section-num">3</div>
+    <div class="section-title">Argomenti a favore della tesi <span class="tag">pro</span></div>
+    <div class="section-sub">Corpo del testo (parte I) — almeno due argomenti ben sviluppati</div>
+
+    <div class="purpose">
+      <strong>A cosa serve?</strong> Questa è la sezione in cui si <em>dimostra</em> la tesi con prove, esempi, dati, ragionamenti logici o riferimenti ad autorità. Ogni argomento segue lo schema: <strong>affermazione → spiegazione → esempio/prova</strong>. Il soggetto delle frasi è sempre impersonale o generico (non «io dimostro» ma «si osserva», «emerge che», «i dati indicano»).
+    </div>
+
+    <div class="conn-block">
+      <div class="conn-label">Connettivi per aggiungere argomenti</div>
+      <div class="conn-pills">
+        <span class="pill">«In primo luogo…»</span>
+        <span class="pill">«In secondo luogo…»</span>
+        <span class="pill">«Inoltre…»</span>
+        <span class="pill">«A ciò si aggiunge che…»</span>
+        <span class="pill">«Non solo… ma anche…»</span>
+        <span class="pill">«Basti considerare che…»</span>
+        <span class="pill">«A ulteriore conferma…»</span>
+        <span class="pill">«È significativo notare che…»</span>
+      </div>
+    </div>
+    <div class="conn-block">
+      <div class="conn-label">Connettivi causali e dimostrativi</div>
+      <div class="conn-pills">
+        <span class="pill">«Poiché…»</span>
+        <span class="pill">«Dal momento che…»</span>
+        <span class="pill">«Ciò dimostra che…»</span>
+        <span class="pill">«È evidente che…»</span>
+        <span class="pill">«Come dimostrano…»</span>
+        <span class="pill">«A conferma di ciò…»</span>
+        <span class="pill">«Ne consegue che…»</span>
+      </div>
+    </div>
+
+    <button class="template-toggle" onclick="toggleTemplate(this)">
+      <span class="arrow">›</span> Mostra il testo-base con esempi
+    </button>
+    <div class="template-box">
+      <div class="template-header">Testo-base — Argomenti pro · Schema: AFFERMAZIONE → SPIEGAZIONE → PROVA → CONCLUSIONE PARZIALE</div>
+      <div class="template-body">
+
+        <strong style="font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:#7a6a58">Argomento 1</strong><br><br>
+        <span class="conn-highlight">In primo luogo</span>, <span class="blank">_______ [affermazione: enuncia il primo argomento in modo diretto, es. «l'educazione digitale sviluppa competenze critiche indispensabili nel mondo contemporaneo»]</span>. <span class="conn-highlight">Ciò risulta evidente se si considera che</span> <span class="blank">_______ [spiegazione del perché l'affermazione è vera: es. «la capacità di valutare l'attendibilità di una fonte online richiede un pensiero analitico analogo a quello sviluppato dallo studio dei testi classici»]</span>. <span class="conn-highlight">A conferma di ciò</span>, <span class="blank">_______ [prova: dato, esempio storico, riferimento a un autore o a un testo: es. «come ha osservato il filosofo N.N., …» / «studi condotti dall'OCSE mostrano che…» / «il caso della riforma scolastica finlandese dimostra che…»]</span>. <span class="conn-highlight">Ne consegue che</span> <span class="blank">_______ [conclusione parziale: ricollega la prova alla tesi, es. «tale competenza non si acquisisce spontaneamente, ma richiede una guida istituzionale strutturata»]</span>.
+
+        <br><br>
+        <strong style="font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:#7a6a58">Argomento 2</strong><br><br>
+        <span class="conn-highlight">In secondo luogo</span>, <span class="blank">_______ [secondo argomento, di peso uguale o maggiore al primo]</span>. <span class="conn-highlight">Infatti</span>, <span class="blank">_______ [spiegazione]</span>: <span class="blank">_______ [sviluppo del ragionamento]</span>. <span class="conn-highlight">Non è un caso che</span> <span class="blank">_______ [esempio letterario, storico o scientifico: es. «già Leopardi nel <em>Discorso sopra lo stato presente dei costumi degl'italiani</em> osservava che…» / «la storia del Novecento insegna che…» / «la ricerca di [studioso] ha dimostrato che…»]</span>. <span class="conn-highlight">A ciò si aggiunge</span> il dato che <span class="blank">_______ [elemento supplementare di sostegno]</span>, <span class="conn-highlight">il che conferma</span> ulteriormente la tesi sostenuta.
+
+        <span class="note">📚 <strong>Come integrare le letture:</strong><br>
+        — Riferimenti letterari: Leopardi (<em>Zibaldone</em>, <em>Operette morali</em>), Manzoni (<em>I promessi sposi</em>, <em>Storia della colonna infame</em>), Verga, Pirandello, Calvino.<br>
+        — Riferimenti filosofici: Seneca (sul tempo e la vita), Aristotele (sulla politica e l'etica), Locke e Rousseau (sul contratto sociale).<br>
+        — Riferimenti storici: qualunque evento studiato che abbia attinenza col tema (es. Resistenza per un tema sulla libertà, Rivoluzione industriale per un tema sul lavoro).<br>
+        — Riferimenti scientifici: Darwin, Einstein, studi citati nei testi del fascicolo.<br><br>
+        💡 Non è necessario citare con precisione filologica: è sufficiente richiamare l'autore e il concetto («come ha messo in luce Calvino in <em>Se una notte d'inverno un viaggiatore</em>…»).</span>
+      </div>
+    </div>
+
+    <div class="tips-grid" style="margin-top:1.2rem">
+      <div class="tip"><span class="ico">✦</span> <strong>Un argomento = un paragrafo.</strong> Non mescolare due ragioni diverse nello stesso blocco: ciascuna merita il proprio sviluppo.</div>
+      <div class="tip"><span class="ico">✦</span> <strong>Ordine climastico:</strong> mettere per ultimo l'argomento più forte, quello su cui si costruisce la confutazione dell'antitesi.</div>
+      <div class="tip"><span class="ico">✦</span> <strong>La prova è obbligatoria.</strong> Un argomento senza esempio o dato è solo un'opinione: «È importante perché è importante» non dimostra nulla.</div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 4. ANTITESI -->
+  <!-- ============================================================ -->
+  <div class="section" data-type="antitesi">
+    <div class="section-num">4</div>
+    <div class="section-title">Antitesi <span class="tag">obiezione</span></div>
+    <div class="section-sub">La posizione opposta — riconoscere onestamente il punto di vista avversario</div>
+
+    <div class="purpose">
+      <strong>A cosa serve?</strong> L'antitesi è la posizione contraria a quella sostenuta nel testo. Presentarla con serietà e obiettività <em>aumenta</em> la credibilità dell'argomentazione: dimostra che il problema è stato esaminato da più angolazioni. <strong>Attenzione:</strong> l'antitesi va presentata, non condivisa. Nella sezione successiva viene confutata.
+    </div>
+
+    <div class="conn-block">
+      <div class="conn-label">Connettivi per introdurre l'antitesi</div>
+      <div class="conn-pills">
+        <span class="pill">«D'altro canto…»</span>
+        <span class="pill">«Tuttavia, c'è chi sostiene che…»</span>
+        <span class="pill">«Non mancano però coloro che…»</span>
+        <span class="pill">«È pur vero che…»</span>
+        <span class="pill">«Bisogna riconoscere che…»</span>
+        <span class="pill">«Alcuni ritengono che…»</span>
+        <span class="pill">«Una voce critica potrebbe obiettare che…»</span>
+        <span class="pill">«Va detto che…»</span>
+      </div>
+    </div>
+
+    <button class="template-toggle" onclick="toggleTemplate(this)">
+      <span class="arrow">›</span> Mostra il testo-base con esempi
+    </button>
+    <div class="template-box">
+      <div class="template-header">Testo-base — Antitesi</div>
+      <div class="template-body">
+        <span class="conn-highlight">Tuttavia, non mancano coloro che</span> sostengono una posizione diversa, affermando che <span class="blank">_______ [formulazione chiara e corretta dell'antitesi: esprimere la posizione opposta nella sua forma più seria e convincente, es. «l'introduzione di dispositivi digitali nelle aule produca dipendenza tecnologica e impoverisca le capacità cognitive degli studenti»]</span>. <span class="conn-highlight">Chi difende questa prospettiva</span> osserva che <span class="blank">_______ [argomento principale a favore dell'antitesi, sviluppato in modo serio: es. «numerose ricerche in ambito neuroscientifico hanno rilevato una correlazione tra uso prolungato degli schermi e riduzione dei tempi di attenzione»]</span>. <span class="conn-highlight">A ciò si aggiunge</span> il rilievo che <span class="blank">_______ [secondo elemento dell'antitesi: es. «la dipendenza dai motori di ricerca rischia di atrofizzare la memoria e il pensiero autonomo»]</span>. <span class="conn-highlight">Tale posizione</span>, sostenuta tra gli altri da <span class="blank">_______ [eventuale riferimento a un autore, studioso o corrente di pensiero: es. «Maryanne Wolf nel suo <em>Proust and the Squid</em>» / «movimenti pedagogici come quello della scuola attiva»]</span>, <span class="conn-highlight">merita un esame attento</span> prima di essere respinta.
+
+        <span class="note">📌 <strong>Regola fondamentale:</strong> l'antitesi va esposta nella sua versione più forte, non in quella più debole. Smontare un avversario caricaturale non dimostra nulla. Un avversario ben rappresentato rende la confutazione successiva molto più efficace.<br><br>
+        📚 Possibili fonti per l'antitesi: autori citati nel fascicolo della prova, voci critiche note sul tema, posizioni filosofiche o scientifiche contrarie a quella sostenuta.</span>
+      </div>
+    </div>
+
+    <div class="tips-grid" style="margin-top:1.2rem">
+      <div class="tip"><span class="ico">✦</span> <strong>La "legge di carità":</strong> esporre l'antitesi nella sua forma migliore. Un testo argomentativo si valuta anche dalla qualità delle obiezioni che considera.</div>
+      <div class="tip"><span class="ico">✦</span> <strong>Lunghezza:</strong> 4–6 righe. Non sviluppare l'antitesi quanto la tesi: è una tappa, non il centro del testo.</div>
+      <div class="tip"><span class="ico">✦</span> <strong>Tono neutro:</strong> nessun sarcasmo, nessuna ironia. Le formule impersonali («chi sostiene questa posizione», «tale prospettiva») mantengono la distanza critica corretta.</div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 5. ARGOMENTI CONTRO L'ANTITESI -->
+  <!-- ============================================================ -->
+  <div class="section" data-type="contro">
+    <div class="section-num">5</div>
+    <div class="section-title">Confutazione dell'antitesi <span class="tag">contro</span></div>
+    <div class="section-sub">Corpo del testo (parte II) — smontare le obiezioni con logica e prove</div>
+
+    <div class="purpose">
+      <strong>A cosa serve?</strong> Questa sezione serve a <em>rispondere</em> all'antitesi: ne si riconosce il valore parziale, ma si mostra perché la tesi sostenuta resta più convincente. Si usano i connettivi concessivi («sebbene», «pur riconoscendo…») seguiti da quelli avversativi («tuttavia», «ciononostante»). Il tono rimane impersonale e argomentativo.
+    </div>
+
+    <div class="conn-block">
+      <div class="conn-label">Connettivi concessivi (si riconosce il punto avversario)</div>
+      <div class="conn-pills">
+        <span class="pill">«Sebbene sia vero che…»</span>
+        <span class="pill">«Pur riconoscendo che…»</span>
+        <span class="pill">«Anche ammettendo che…»</span>
+        <span class="pill">«È innegabile che…»</span>
+        <span class="pill">«Certo, non si può negare che…»</span>
+      </div>
+    </div>
+    <div class="conn-block">
+      <div class="conn-label">Connettivi avversativi (la tesi sostenuta prevale)</div>
+      <div class="conn-pills">
+        <span class="pill">«Tuttavia…»</span>
+        <span class="pill">«Eppure…»</span>
+        <span class="pill">«Ciononostante…»</span>
+        <span class="pill">«Nondimeno…»</span>
+        <span class="pill">«D'altra parte…»</span>
+        <span class="pill">«Resta però il fatto che…»</span>
+        <span class="pill">«Al contrario…»</span>
+        <span class="pill">«Occorre invece considerare che…»</span>
+      </div>
+    </div>
+
+    <button class="template-toggle" onclick="toggleTemplate(this)">
+      <span class="arrow">›</span> Mostra il testo-base con esempi
+    </button>
+    <div class="template-box">
+      <div class="template-header">Testo-base — Confutazione · Schema: CONCESSIONE → AVVERSATIVO → CONFUTAZIONE → PROVA</div>
+      <div class="template-body">
+        <span class="conn-highlight">Sebbene sia innegabile che</span> <span class="blank">_______ [si concede la parte più forte o più fondata dell'antitesi: es. «l'uso eccessivo degli schermi possa comportare rischi per lo sviluppo cognitivo, come la letteratura scientifica ha in parte documentato»]</span>, <span class="conn-highlight">occorre tuttavia rilevare che</span> <span class="blank">_______ [primo punto di confutazione: si mostra perché l'obiezione non scalfisce la tesi: es. «tale rischio riguarda un uso indiscriminato e non regolamentato della tecnologia, non il suo impiego guidato in un contesto educativo strutturato»]</span>. <span class="conn-highlight">A questo proposito</span>, <span class="blank">_______ [prova o esempio concreto che supporta la confutazione: es. «l'esperienza di paesi come la Finlandia o la Corea del Sud, dove l'integrazione digitale è avvenuta all'interno di curriculi rigorosi, mostra risultati significativamente positivi»]</span>.<br><br>
+
+        <span class="conn-highlight">Pur riconoscendo, dunque, che</span> <span class="blank">_______ [si ammette un secondo aspetto parzialmente valido dell'antitesi]</span>, <span class="conn-highlight">ciononostante</span> <span class="blank">_______ [contrargomento decisivo: la ragione per cui la tesi tiene nonostante la concessione]</span>. <span class="conn-highlight">Ne consegue che</span> la posizione avversaria, <span class="conn-highlight">pur non priva di elementi degni di attenzione</span>, non è sufficiente a confutare l'argomento principale: <span class="blank">_______ [riformulazione sintetica della tesi in una frase]</span>.
+
+        <span class="note">📚 <strong>Come usare le letture nella confutazione:</strong><br>
+        — Citare un autore che risponde implicitamente all'obiezione (es. se l'antitesi cita i rischi della tecnologia, si può richiamare chi ha teorizzato un uso consapevole di essa).<br>
+        — Usare controesempi storici: «la stessa obiezione fu mossa all'introduzione della stampa, eppure…».<br>
+        — Richiamare il testo del fascicolo per trarre dati o argomentazioni di confutazione.<br><br>
+        💡 <strong>Struttura di sicurezza:</strong> CONCESSIONE (sebbene / pur riconoscendo…) + AVVERSATIVO (tuttavia / ciononostante…) + CONFUTAZIONE + PROVA. Questa sequenza funziona sempre.</span>
+      </div>
+    </div>
+
+    <div class="tips-grid" style="margin-top:1.2rem">
+      <div class="tip"><span class="ico">✦</span> <strong>Concedere non è perdere:</strong> riconoscere che l'obiezione ha un fondo di verità è un segno di maturità argomentativa, non di debolezza.</div>
+      <div class="tip"><span class="ico">✦</span> <strong>Due tipi di confutazione:</strong> (1) «L'obiezione è fondata, ma non si applica al caso specifico»; (2) «L'obiezione è reale, ma le conseguenze che ne trae l'avversario non seguono logicamente».</div>
+      <div class="tip"><span class="ico">✦</span> <strong>Registro:</strong> nessun «io» o «noi». Usare «occorre rilevare», «si osserva», «risulta che», «la riflessione mostra che».</div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 6. CONCLUSIONE -->
+  <!-- ============================================================ -->
+  <div class="section" data-type="conclusione">
+    <div class="section-num">6</div>
+    <div class="section-title">Conclusione <span class="tag">sintesi</span></div>
+    <div class="section-sub">Il paragrafo finale — ribadire la tesi e aprire una prospettiva</div>
+
+    <div class="purpose">
+      <strong>A cosa serve?</strong> La conclusione deve: (1) riprendere la tesi in modo diverso dalla formulazione iniziale; (2) sintetizzare il percorso argomentativo; (3) aprire a una riflessione più ampia o a un appello al lettore. <strong>Evita</strong> di aggiungere argomenti nuovi nella conclusione.
+    </div>
+
+    <div class="conn-block">
+      <div class="conn-label">Connettivi per concludere</div>
+      <div class="conn-pills">
+        <span class="pill">«In conclusione…»</span>
+        <span class="pill">«In sintesi…»</span>
+        <span class="pill">«Alla luce di quanto detto…»</span>
+        <span class="pill">«Da tutto ciò emerge che…»</span>
+        <span class="pill">«Per tutte le ragioni esposte…»</span>
+        <span class="pill">«È dunque possibile affermare che…»</span>
+        <span class="pill">«Si può concludere che…»</span>
+      </div>
+    </div>
+    <div class="conn-block">
+      <div class="conn-label">Formule per aprire una prospettiva finale</div>
+      <div class="conn-pills">
+        <span class="pill">«Sarebbe auspicabile che…»</span>
+        <span class="pill">«Ci auguriamo dunque che…»</span>
+        <span class="pill">«La sfida che ci attende è…»</span>
+        <span class="pill">«Spetta alla nostra generazione…»</span>
+        <span class="pill">«Rimane aperta la questione di…»</span>
+      </div>
+    </div>
+
+    <button class="template-toggle" onclick="toggleTemplate(this)">
+      <span class="arrow">›</span> Mostra il testo-base con esempi
+    </button>
+    <div class="template-box">
+      <div class="template-header">Testo-base — Conclusione</div>
+      <div class="template-body">
+        <span class="conn-highlight">Alla luce dell'analisi condotta</span>, <span class="conn-highlight">è possibile riaffermare</span> che <span class="blank">_______ [ripresa della tesi con parole diverse da quelle usate nella formulazione iniziale: es. «la tecnologia digitale, se introdotta con metodo e consapevolezza nel contesto educativo, costituisce una risorsa e non un pericolo»]</span>. <span class="conn-highlight">Il percorso argomentativo ha mostrato</span>, da un lato, come <span class="blank">_______ [sintesi degli argomenti pro in una frase: es. «lo sviluppo del pensiero critico e l'accesso equo alla conoscenza rappresentino ragioni solide a sostegno di tale posizione»]</span>; dall'altro, come <span class="blank">_______ [sintesi della confutazione in una frase: es. «le obiezioni relative alla dipendenza tecnologica, pur fondate su dati reali, riguardino un uso non regolamentato della tecnologia, non il suo impiego pedagogicamente guidato»]</span>.<br><br>
+
+        <span class="conn-highlight">In definitiva</span>, <span class="blank">_______ [considerazione finale di respiro più ampio, che colloca il tema in una prospettiva culturale, storica o civile: es. «la questione non riguarda soltanto la scuola, ma il tipo di società che si intende costruire: una società capace di formare cittadini autonomi e consapevoli oppure soggetti passivi di fronte al flusso incessante di informazioni»]</span>. <span class="conn-highlight">Sarebbe auspicabile che</span> <span class="blank">_______ [indicazione concreta o prospettiva futura: es. «le istituzioni investissero nella formazione dei docenti e in una regolamentazione pedagogica dell'uso dei dispositivi»]</span>, <span class="conn-highlight">affinché</span> <span class="blank">_______ [conseguenza positiva attesa: es. «il potenziale della tecnologia si traduca in un reale ampliamento delle opportunità formative»]</span>.
+
+        <span class="note">📚 <strong>Come chiudere con una citazione o un riferimento letterario:</strong><br>
+        — Riprendere la citazione dell'esordio, dandole un significato nuovo alla luce di quanto argomentato.<br>
+        — Citare un autore che sintetizzi il punto di arrivo: es. Calvino sulla leggerezza e la complessità, Seneca sull'uso consapevole del tempo, Manzoni sulla responsabilità individuale.<br>
+        — Esempio: «Tornando alla domanda con cui si apriva questa riflessione, si può ora rispondere che…»<br><br>
+        💡 <strong>Errori frequenti da evitare:</strong><br>
+        — Non introdurre argomenti nuovi mai visti prima.<br>
+        — Non usare «ho dimostrato che…» o «come si è visto»: è ridondante.<br>
+        — Non terminare con una semplice lista di quanto già detto: la conclusione deve aggiungere profondità, non ripetere.</span>
+      </div>
+    </div>
+
+    <div class="tips-grid" style="margin-top:1.2rem">
+      <div class="tip"><span class="ico">✦</span> <strong>Effetto cornice:</strong> la conclusione più efficace richiama l'esordio (una domanda, un'immagine, una citazione) e la risolve, dando al testo una struttura circolare e coerente.</div>
+      <div class="tip"><span class="ico">✦</span> <strong>Prospettiva finale:</strong> allargare il campo. Il tema non riguarda solo il problema immediato, ma dice qualcosa di più generale sulla società, sull'uomo, sulla storia.</div>
+      <div class="tip"><span class="ico">✦</span> <strong>Lunghezza:</strong> 6–9 righe. Proporzionata agli argomenti sviluppati. Non troppo breve (sembrerebbe troncata) né troppo lunga (sembrerebbe un nuovo paragrafo).</div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TABELLA CONNETTIVI -->
+  <!-- ============================================================ -->
+  <div class="big-heading">Tavola dei connettivi per funzione</div>
+
+  <table class="conn-table">
+    <tr>
+      <th>Funzione</th>
+      <th>Connettivi principali</th>
+      <th>Esempio d'uso</th>
+    </tr>
+    <tr>
+      <td><strong>Aggiunta</strong></td>
+      <td class="fn">inoltre, in aggiunta, a ciò si aggiunge, non solo… ma anche, altresì, per di più</td>
+      <td class="ex">«Inoltre, la ricerca scientifica conferma…»</td>
+    </tr>
+    <tr>
+      <td><strong>Causa</strong></td>
+      <td class="fn">poiché, dal momento che, in quanto, giacché, dato che, visto che</td>
+      <td class="ex">«Poiché i dati sono inequivocabili…»</td>
+    </tr>
+    <tr>
+      <td><strong>Conseguenza</strong></td>
+      <td class="fn">dunque, pertanto, quindi, ne consegue che, di conseguenza, perciò</td>
+      <td class="ex">«Ne consegue che la soluzione proposta…»</td>
+    </tr>
+    <tr>
+      <td><strong>Concessione</strong></td>
+      <td class="fn">sebbene, benché, pur riconoscendo, anche ammettendo, è vero che… tuttavia</td>
+      <td class="ex">«Sebbene l'obiezione abbia un fondamento…»</td>
+    </tr>
+    <tr>
+      <td><strong>Opposizione</strong></td>
+      <td class="fn">tuttavia, eppure, ciononostante, nondimeno, al contrario, d'altro canto</td>
+      <td class="ex">«Tuttavia, tale argomento trascura il fatto che…»</td>
+    </tr>
+    <tr>
+      <td><strong>Esemplificazione</strong></td>
+      <td class="fn">ad esempio, per esempio, si pensi a, a titolo esemplificativo, come dimostra il caso di</td>
+      <td class="ex">«Ad esempio, il caso della Finlandia mostra…»</td>
+    </tr>
+    <tr>
+      <td><strong>Ordine</strong></td>
+      <td class="fn">in primo luogo, in secondo luogo, infine, da un lato… dall'altro, anzitutto</td>
+      <td class="ex">«In primo luogo è necessario considerare…»</td>
+    </tr>
+    <tr>
+      <td><strong>Conclusione</strong></td>
+      <td class="fn">in conclusione, in sintesi, in definitiva, alla luce di quanto detto, per concludere</td>
+      <td class="ex">«In definitiva, le prove raccolte indicano…»</td>
+    </tr>
+    <tr>
+      <td><strong>Citazione / Fonte</strong></td>
+      <td class="fn">come afferma, secondo, stando a, come rileva, per usare le parole di</td>
+      <td class="ex">«Come rileva il sociologo X…»</td>
+    </tr>
+  </table>
+
+</main>
+
+<footer>
+  <span>Vademecum — Il Testo Argomentativo</span> &nbsp;·&nbsp; Ad uso didattico per le classi quarte del liceo
+</footer>
+
+<script>
+  function toggleTemplate(btn) {
+    btn.classList.toggle('open');
+    const box = btn.nextElementSibling;
+    box.classList.toggle('open');
+  }
+
+  // Pills: click to copy
+  document.querySelectorAll('.pill').forEach(pill => {
+    pill.addEventListener('click', function() {
+      const text = this.textContent.trim();
+      navigator.clipboard?.writeText(text).catch(() => {});
+      this.classList.add('pill-copied');
+      const orig = this.textContent;
+      this.textContent = '✓ copiato';
+      setTimeout(() => {
+        this.textContent = orig;
+        this.classList.remove('pill-copied');
+      }, 1100);
+    });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.section').forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
